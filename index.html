@@ -1,23 +1,240 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Harrison Prochnow | Computer Engineering Portfolio</title>
-  <meta name="description" content="Projects by Harrison Prochnow, a computer engineering student at UW–Madison working on robot software, PCB design, electrical systems, and controls.">
-  <meta name="theme-color" content="#F2F3EF">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%232342D6'/><text x='16' y='23' font-size='18' font-weight='800' text-anchor='middle' fill='white' font-family='Arial,sans-serif'>HP</text></svg>">
-  <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <a class="skip" href="#projects">Skip to projects</a>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Harrison Prochnow Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<style>
+:root {
+  --paper: #F2F3EF;
+  --ink: #151A1F;
+  --rule: #B9BEB7;
+  --muted: #566059;
+  --signal: #2342D6;
+  --wash: #E3E6DF;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --max: 64rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Archivo", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  font-variant-numeric: lining-nums;
+}
+
+/* Paints the strip above the sticky header on phones with a notch */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--paper);
+  z-index: 10;
+}
+
+[hidden] { display: none !important; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--signal); text-decoration-thickness: 0.08em; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 0.16em; }
+
+:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
+
+.wrap { width: 100%; max-width: var(--max); margin-inline: auto;
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px)); }
+
+.skip {
+  position: absolute; left: var(--gutter); top: -4rem;
+  background: var(--ink); color: var(--paper); padding: 0.6rem 1rem; z-index: 20;
+}
+.skip:focus { top: 0.75rem; }
+
+/* Header: stays in view while scrolling so every project is one tap away */
+.top {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 5;
+  background: var(--paper);
+  border-top: 0.375rem solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+}
+.top-inner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0.25rem 2rem; padding-block: 0.6rem;
+}
+.mark { color: var(--ink); font-weight: 800; letter-spacing: -0.01em; text-decoration: none; }
+.nav { display: flex; flex-wrap: wrap; gap: 0.1rem 1.35rem; list-style: none; margin: 0; padding: 0; font-size: 0.95rem; }
+.nav a {
+  display: block;
+  padding-block: 0.25rem;
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+.nav a:hover { border-bottom-color: var(--signal); }
+
+/* Hero */
+.hero { padding-block: clamp(2.25rem, 6vw, 4rem) clamp(2.5rem, 6vw, 4rem); scroll-margin-top: 4rem; }
+
+h1 {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(2.5rem, 8vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.hero-body {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 2rem var(--gutter);
+  align-items: end;
+  margin-top: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.role { margin: 0 0 0.9rem; font-size: clamp(1.3rem, 2.4vw, 1.65rem); line-height: 1.25; font-weight: 700; max-width: 24em; text-wrap: balance; }
+.lede { margin: 0; font-size: 1.0625rem; line-height: 1.6; max-width: 36em; }
+
+/* Spec tables */
+.spec { margin: 0; border-top: 2px solid var(--ink); }
+.spec-row {
+  display: grid;
+  grid-template-columns: minmax(5.5rem, 7rem) minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 0.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+.spec dt { color: var(--muted); font-weight: 500; }
+.spec dd { margin: 0; overflow-wrap: anywhere; }
+
+/* Sections: title on top, content below */
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-block: clamp(2rem, 5vw, 3.25rem);
+  border-top: 2px solid var(--ink);
+  scroll-margin-top: 4rem;
+}
+.block-title {
+  margin: 0;
+  font-size: clamp(1.75rem, 3.4vw, 2.4rem);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.project-lede { margin: 0; max-width: 36em; font-size: clamp(1.15rem, 2vw, 1.35rem); line-height: 1.4; font-weight: 600; text-wrap: pretty; }
+
+/* A project: text on the left, figures on the right when it has them */
+.project { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem 2.5rem; margin-top: 0.25rem; }
+.project.has-figs { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; }
+.project-text { display: flex; flex-direction: column; gap: 1.5rem; min-width: 0; max-width: 40rem; }
+
+.sub { display: grid; gap: 0.35rem; }
+.sub p { margin: 0; }
+h3 { margin: 0; font-size: 1.1rem; line-height: 1.25; font-weight: 700; }
+
+/* Project index */
+.index { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); max-width: 44rem; }
+.index li { border-bottom: 1px solid var(--rule); }
+.index a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 0.15rem 1.5rem;
+  padding-block: 0.8rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.index-name { font-weight: 700; }
+.index-desc { color: var(--muted); }
+.index a:hover .index-name { color: var(--signal); text-decoration: underline; text-underline-offset: 0.18em; }
+
+/* Figures */
+.figs { display: grid; gap: 1.25rem; min-width: 0; align-content: start; }
+figure { margin: 0; }
+figure img { width: 100%; background: var(--wash); border: 1px solid var(--rule); }
+/* Small screenshots stay at their real size instead of stretching */
+figure img.native { width: auto; max-width: 100%; }
+figcaption { margin-top: 0.5rem; font-size: 0.9rem; line-height: 1.4; color: var(--muted); }
+.fig-no { color: var(--ink); font-weight: 700; margin-right: 0.35rem; }
+
+/* Diagram */
+.diagram { display: block; width: 100%; height: auto; background: var(--paper); border: 1px solid var(--rule); }
+.diagram .wire { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
+.diagram .ctrl { fill: none; stroke: var(--signal); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.diagram .box { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; }
+.diagram .mcu { fill: var(--paper); stroke: var(--signal); stroke-width: 2; }
+.diagram .dot { fill: var(--ink); }
+.diagram text { fill: var(--ink); font-family: inherit; font-size: 13px; text-anchor: middle; }
+.diagram .small { fill: var(--muted); font-size: 11.5px; }
+.diagram .lbl-ctrl { fill: var(--signal); font-size: 11.5px; font-weight: 600; }
+
+/* Arrowheads for flow diagrams */
+.diagram .head { fill: var(--ink); }
+.diagram .head-sig { fill: var(--signal); }
+
+/* Parts table */
+.parts-sub { max-width: none; margin-top: 0.5rem; }
+.table-wrap { overflow-x: auto; }
+.parts { width: 100%; min-width: 38rem; border-collapse: collapse; border-top: 2px solid var(--ink); font-size: 0.95rem; }
+.parts th, .parts td { text-align: left; vertical-align: top; padding: 0.6rem 1.25rem 0.6rem 0; border-bottom: 1px solid var(--rule); }
+.parts thead th { font-weight: 600; border-bottom-color: var(--ink); }
+.parts tbody th { font-weight: 600; width: 11rem; }
+.parts td:last-child { color: var(--muted); padding-right: 0; }
+
+/* Link rows (hero and contact) */
+.links { list-style: none; margin: 1.25rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; font-weight: 600; }
+.block .links { margin: 0; }
+
+/* Footer */
+.foot { border-top: 0.375rem solid var(--ink); padding-block: 1.25rem; color: var(--muted); font-size: 0.9rem; }
+.foot p { margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Narrow screens */
+@media (max-width: 52rem) {
+  .top-inner { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 0; }
+  .nav { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; padding-bottom: 0.2rem; scrollbar-width: thin; }
+  .nav li { flex: none; }
+  .hero, .block { scroll-margin-top: 6rem; }
+  .hero-body { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .project.has-figs { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 36rem) {
+  .spec-row { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
+  .index a { grid-template-columns: minmax(0, 1fr); }
+  .parts { min-width: 0; }
+  .parts thead { display: none; }
+  .parts tr { display: block; padding-block: 0.6rem; border-bottom: 1px solid var(--rule); }
+  .parts th, .parts td { display: block; border: 0; padding: 0; }
+  .parts tbody th { width: auto; }
+  .parts td:last-child { padding-top: 0.15rem; }
+}
+
+</style>
+<a class="skip" href="#projects">Skip to projects</a>
 
   <header class="top">
     <div class="wrap top-inner">
       <a class="mark" href="#top">Harrison Prochnow</a>
       <nav aria-label="Main">
         <ul class="nav">
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#racer">Racer ML</a></li>
           <li><a href="#swerve">Swerve Bot</a></li>
           <li><a href="#bmu">Battery Unit</a></li>
           <li><a href="#test-board">Test Board</a></li>
@@ -52,14 +269,98 @@
 
     <section class="block wrap" id="projects" aria-labelledby="projects-title">
       <h2 class="block-title" id="projects-title">Projects</h2>
-      <p class="project-lede">Five projects, from a robot drivetrain to a circuit board for a competition robot. Each one covers what I built, what I used, and how it works.</p>
+      <p class="project-lede">Six projects, from a self-driving car in simulation to a circuit board for a competition robot. Each one covers what I built, what I used, and how it works.</p>
       <ul class="index">
+        <li><a href="#racer"><span class="index-name">Racer ML</span><span class="index-desc">A simulated car that learns to drive a racetrack with a genetic algorithm.</span></a></li>
         <li><a href="#swerve"><span class="index-name">Mini Swerve Bot</span><span class="index-desc">A differential swerve robot and the ESP32 code that drives it.</span></a></li>
         <li><a href="#bmu"><span class="index-name">Battery Management Unit</span><span class="index-desc">A hot-swappable, telemetry-enabled board for Wisconsin Robotics.</span></a></li>
         <li><a href="#test-board"><span class="index-name">Electronics Test Board</span><span class="index-desc">A bench board for PID tuning mechanisms off the robot.</span></a></li>
         <li><a href="#io-architecture"><span class="index-name">Interface Structure</span><span class="index-desc">The 2024 FRC 930 robot code, built to run in simulation and on hardware.</span></a></li>
         <li><a href="#keyboard"><span class="index-name">Tunable Keyboard</span><span class="index-desc">A custom PCB with per-key tuning, designed and assembled by me.</span></a></li>
       </ul>
+    </section>
+
+    <section class="block wrap" id="racer" aria-labelledby="racer-title">
+      <h2 class="block-title" id="racer-title">Racer ML</h2>
+      <p class="project-lede">A 2D racing simulator in C# where a neural network learns to drive a car around a track, trained by a genetic algorithm I wrote from scratch.</p>
+      <div class="project has-figs">
+        <div class="project-text">
+          <dl class="spec">
+            <div class="spec-row"><dt>Built with</dt><dd>C#, .NET, Raylib-cs</dd></div>
+            <div class="spec-row"><dt>Learning</dt><dd>Genetic algorithm that evolves neural network weights</dd></div>
+            <div class="spec-row"><dt>Code</dt><dd><a href="https://github.com/HarryOTO/racer-ml" target="_blank" rel="noopener">github.com/HarryOTO/racer-ml</a></dd></div>
+          </dl>
+          <section class="sub">
+            <h3>What it does</h3>
+            <p>A car drives around a 2D track using only what its sensors report: the distance to the track edge along several rays, like a lidar, and its own speed. A small neural network turns those readings into steering and throttle. Fig. 2 shows the five rays during a replay.</p>
+          </section>
+          <section class="sub">
+            <h3>How it learns</h3>
+            <p>I wrote the genetic algorithm myself, with no machine learning libraries. A population of cars each carries its own set of network weights. Every car drives the track and is scored on how far it gets. The best weights are kept, and new cars are made by mixing and randomly changing them. Over the generations, the population improves. Fig. 1 shows the cars after 100 generations on a complex track, and Fig. 3 shows both loops.</p>
+          </section>
+          <section class="sub">
+            <h3>A baseline to compare against</h3>
+            <p>I also wrote a hand-coded autopilot that drives every track I built, including asymmetric ones. It gives the learned driver something concrete to be measured against. The simulator has four tracks, and a key turns the autopilot on and off.</p>
+          </section>
+          <section class="sub">
+            <h3>How the code is organized</h3>
+            <p>The simulation has no drawing code in it, and the neural network is separate from the evolution code. That lets training run without a window and keeps each part easy to change.</p>
+          </section>
+        </div>
+        <div class="figs">
+          <figure>
+            <img src="assets/img/racer-generation-100.gif" width="760" height="565" loading="lazy" alt="Animation of many small cars driving a long, winding gray circuit on a dark background after 100 generations of training. The screen shows the lap time, lap fitness, the current generation, and key hints for driving, toggling the autopilot, and changing tracks.">
+            <figcaption><span class="fig-no">Fig. 1</span> Cars on a complex track after 100 generations of training.</figcaption>
+          </figure>
+          <figure>
+            <img class="native" src="assets/img/racer-sensors.png" width="310" height="235" loading="lazy" alt="A blue car on a section of track with five green lines reaching from the car to the track edges, showing its range sensors.">
+            <figcaption><span class="fig-no">Fig. 2</span> The car's five range sensors during a replay.</figcaption>
+          </figure>
+          <figure>
+            <svg class="diagram" viewBox="0 0 440 336" role="img" aria-labelledby="rm-title rm-desc">
+              <title id="rm-title">How the car drives and how it learns</title>
+              <desc id="rm-desc">Left: every time step, ray sensors and speed feed the neural network, which outputs steering and throttle to the car on the track, and the car's new position feeds the sensors again. Right: every generation, crossover and mutation make a new set of weights, which load into the neural network. Every car then runs and is scored on fitness, the best are kept, and they are used to make the next set of weights.</desc>
+              <defs>
+                <marker id="rm-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="head" d="M0 0L10 5L0 10Z"/></marker>
+                <marker id="rm-sig" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="head-sig" d="M0 0L10 5L0 10Z"/></marker>
+              </defs>
+
+              <text class="small" x="103" y="20">Every time step</text>
+              <text class="small" x="337" y="20">Every generation</text>
+
+              <rect class="box" x="28" y="34" width="150" height="44"/>
+              <text x="103" y="53">Ray sensors</text><text x="103" y="69">and speed</text>
+              <rect class="mcu" x="28" y="114" width="150" height="44"/>
+              <text x="103" y="141">Neural network</text>
+              <rect class="box" x="28" y="194" width="150" height="44"/>
+              <text x="103" y="213">Steering and</text><text x="103" y="229">throttle</text>
+              <rect class="box" x="28" y="274" width="150" height="44"/>
+              <text x="103" y="301">Car on the track</text>
+              <path class="wire" d="M103 78V112" marker-end="url(#rm-ink)"/>
+              <path class="wire" d="M103 158V192" marker-end="url(#rm-ink)"/>
+              <path class="wire" d="M103 238V272" marker-end="url(#rm-ink)"/>
+              <path class="wire" d="M28 296H12V56H26" marker-end="url(#rm-ink)"/>
+
+              <rect class="box" x="262" y="34" width="150" height="44"/>
+              <text x="337" y="53">Crossover and</text><text x="337" y="69">mutation</text>
+              <rect class="box" x="262" y="114" width="150" height="44"/>
+              <text x="337" y="133">New set of</text><text x="337" y="149">weights</text>
+              <rect class="box" x="262" y="194" width="150" height="44"/>
+              <text x="337" y="213">Run every car,</text><text x="337" y="229">score its fitness</text>
+              <rect class="box" x="262" y="274" width="150" height="44"/>
+              <text x="337" y="301">Keep the best</text>
+              <path class="wire" d="M337 78V112" marker-end="url(#rm-ink)"/>
+              <path class="wire" d="M337 158V192" marker-end="url(#rm-ink)"/>
+              <path class="wire" d="M337 238V272" marker-end="url(#rm-ink)"/>
+              <path class="wire" d="M412 296H428V56H414" marker-end="url(#rm-ink)"/>
+
+              <path class="ctrl" d="M262 136H180" marker-end="url(#rm-sig)"/>
+              <text class="lbl-ctrl" x="221" y="128">weights</text>
+            </svg>
+            <figcaption><span class="fig-no">Fig. 3</span> Left: how the car drives. Right: how the weights improve each generation.</figcaption>
+          </figure>
+        </div>
+      </div>
     </section>
 
     <section class="block wrap" id="swerve" aria-labelledby="swerve-title">
@@ -78,17 +379,17 @@
           </section>
           <section class="sub">
             <h3>Hardware and software</h3>
-            <p>The DC130 motors are driven through DRV8833 motor controllers, and AS5600 encoders provide position feedback. The ESP32 program ties these parts together. Fig. 1 shows the CAD for the module, and Fig. 2 shows the breadboard I used to test the electronics.</p>
+            <p>The DC130 motors are driven through DRV8833 motor controllers, and AS5600 encoders provide position feedback. The ESP32 program ties these parts together. Fig. 4 shows the CAD for the module, and Fig. 5 shows the breadboard I used to test the electronics.</p>
           </section>
         </div>
         <div class="figs">
           <figure>
             <img src="assets/img/swerve-cad.jpg" width="1200" height="826" loading="lazy" alt="CAD render of the differential swerve module in Onshape, with a blue wheel on top of a gray frame and red spacers on a dark base plate.">
-            <figcaption><span class="fig-no">Fig. 1</span> CAD of the differential swerve module.</figcaption>
+            <figcaption><span class="fig-no">Fig. 4</span> CAD of the differential swerve module.</figcaption>
           </figure>
           <figure>
             <img src="assets/img/swerve-breadboard.jpg" width="1200" height="767" loading="lazy" alt="Breadboard holding an ESP32, a motor driver, two small DC motors, and a white encoder board connected with red, black, yellow, and green wires.">
-            <figcaption><span class="fig-no">Fig. 2</span> Breadboard for testing the differential swerve module.</figcaption>
+            <figcaption><span class="fig-no">Fig. 5</span> Breadboard for testing the differential swerve module.</figcaption>
           </figure>
         </div>
       </div>
@@ -111,7 +412,7 @@
           </section>
           <section class="sub">
             <h3>Choosing an approach</h3>
-            <p>I started by sketching four ways to decide which battery powers the load: a manual toggle switch, a microcontroller, hardware logic built from op amps, and a dedicated BMS controller chip for the power path. Fig. 3 redraws that sketch. The final board uses a dedicated controller on each battery input, with a dual op amp, a dual comparator, and a 3.3 V linear regulator alongside.</p>
+            <p>I started by sketching four ways to decide which battery powers the load: a manual toggle switch, a microcontroller, hardware logic built from op amps, and a dedicated BMS controller chip for the power path. Fig. 6 redraws that sketch. The final board uses a dedicated controller on each battery input, with a dual op amp, a dual comparator, and a 3.3 V linear regulator alongside.</p>
           </section>
           <section class="sub">
             <h3>Choosing capacitors</h3>
@@ -157,7 +458,7 @@
               <text class="small" x="220" y="320">IMU, buck converter</text>
               <path class="wire" d="M220 332V346M204 346H236M211 352H229M217 358H223"/>
             </svg>
-            <figcaption><span class="fig-no">Fig. 3</span> Early concept: two batteries share one load, and an MCU controls the switches.</figcaption>
+            <figcaption><span class="fig-no">Fig. 6</span> Early concept: two batteries share one load, and an MCU controls the switches.</figcaption>
           </figure>
         </div>
       </div>
@@ -192,7 +493,7 @@
         <div class="project-text">
           <dl class="spec">
             <div class="spec-row"><dt>Built for</dt><dd>FIRST Robotics Competition</dd></div>
-            <div class="spec-row"><dt>Used with</dt><dd>Shooter mechanism (Fig. 4)</dd></div>
+            <div class="spec-row"><dt>Used with</dt><dd>Shooter mechanism (Fig. 7)</dd></div>
           </dl>
           <section class="sub">
             <h3>The problem</h3>
@@ -206,7 +507,7 @@
         <div class="figs">
           <figure>
             <img src="assets/img/test-board.jpg" width="755" height="944" loading="lazy" alt="A shooter mechanism with a red wheel wired to a motor controller board on a wooden panel, sitting on a shop floor next to aluminum beams and a yellow foam ball.">
-            <figcaption><span class="fig-no">Fig. 4</span> Electronics test board with a shooter mechanism attached.</figcaption>
+            <figcaption><span class="fig-no">Fig. 7</span> Electronics test board with a shooter mechanism attached.</figcaption>
           </figure>
         </div>
       </div>
@@ -249,7 +550,7 @@
           </dl>
           <section class="sub">
             <h3>From design to board</h3>
-            <p>I laid out the board in EasyEDA, ordered it, and assembled it by hand. Fig. 5 shows the finished board.</p>
+            <p>I laid out the board in EasyEDA, ordered it, and assembled it by hand. Fig. 8 shows the finished board.</p>
           </section>
           <section class="sub">
             <h3>Tuning each key</h3>
@@ -259,7 +560,7 @@
         <div class="figs">
           <figure>
             <img src="assets/img/keyboard-pcb.jpg" width="1000" height="1333" loading="lazy" alt="Green circuit board with two blue potentiometers, two push buttons, a black buzzer, and a few jumper wires, lying on a notebook.">
-            <figcaption><span class="fig-no">Fig. 5</span> PCB for the tunable keyboard project.</figcaption>
+            <figcaption><span class="fig-no">Fig. 8</span> PCB for the tunable keyboard project.</figcaption>
           </figure>
         </div>
       </div>
@@ -281,5 +582,5 @@
       <p>Harrison Prochnow, University of Wisconsin–Madison. © 2026</p>
     </div>
   </footer>
-</body>
-</html>
+
+</body></html>
